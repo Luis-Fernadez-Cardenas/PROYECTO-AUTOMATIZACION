@@ -1,0 +1,27 @@
+{
+  "id": "oip.tote",
+  "name": "Tote",
+  "category": "Products",
+  "geometry": {
+    "kind": "cargo",
+    "cargoKind": "tote",
+    "size": {
+      "length": 0.6,
+      "width": 0.4,
+      "height": 0.32
+    }
+  },
+  "materials": [],
+  "origin": {
+    "library": "v2:1849:2804ilylwbz"
+  },
+  "credit": {
+    "by": "Open Industry Project",
+    "library": "Containers",
+    "url": "https://www.openindustryproject.org"
+  },
+  "sdk": {
+    "level": 3,
+    "of": "v2:1849:2804ilylwbz"
+  }
+}

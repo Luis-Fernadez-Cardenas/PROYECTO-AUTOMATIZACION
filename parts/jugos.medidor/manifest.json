@@ -1,0 +1,104 @@
+{
+  "id": "jugos.medidor",
+  "name": "Medidor",
+  "category": "Proceso",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "poste",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.03,
+          "height": 1.4
+        },
+        "offset": [
+          0,
+          0.7,
+          0
+        ],
+        "color": [
+          0.1095,
+          0.1329,
+          0.162
+        ],
+        "metalness": 0.5
+      },
+      {
+        "name": "caja",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.28,
+            0.28,
+            0.14
+          ]
+        },
+        "offset": [
+          0,
+          1.5,
+          0
+        ],
+        "color": [
+          0.8879,
+          0.5089,
+          0.0048
+        ]
+      },
+      {
+        "name": "pantalla",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.12,
+            0.01
+          ]
+        },
+        "offset": [
+          0,
+          1.52,
+          0.075
+        ],
+        "color": [
+          0.0052,
+          0.008,
+          0.0116
+        ],
+        "collision": "none"
+      },
+      {
+        "name": "lectura",
+        "shape": {
+          "kind": "label",
+          "textFrom": "valor",
+          "size": [
+            0.9,
+            0.16
+          ],
+          "color": [
+            0.02,
+            0.02,
+            0.02
+          ]
+        },
+        "offset": [
+          0,
+          1.78,
+          0.02
+        ],
+        "collision": "none"
+      }
+    ],
+    "joints": [],
+    "bounds": {
+      "length": 0.3,
+      "width": 0.3,
+      "top": 1.9
+    }
+  },
+  "sdk": {
+    "level": 12,
+    "of": "v2:1526:x38dbg7pb"
+  }
+}

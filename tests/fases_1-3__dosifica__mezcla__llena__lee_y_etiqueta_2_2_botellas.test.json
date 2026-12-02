@@ -1,0 +1,88 @@
+{
+  "name": "fases 1-3: dosifica, mezcla, llena, lee y etiqueta 2+2 botellas",
+  "duration": 110,
+  "inputs": [
+    {
+      "at": 0,
+      "tag": "lote_jugos_leche",
+      "value": 2
+    },
+    {
+      "at": 0,
+      "tag": "lote_jugos_agua",
+      "value": 2
+    },
+    {
+      "at": 0,
+      "tag": "frutas_seleccionadas",
+      "value": 3
+    },
+    {
+      "at": 0,
+      "tag": "suplementos_seleccionados",
+      "value": 1
+    },
+    {
+      "at": 0.5,
+      "tag": "btn_iniciar",
+      "value": true
+    },
+    {
+      "at": 1,
+      "tag": "btn_iniciar",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "tag": "estado",
+      "eventually": true,
+      "equals": 1
+    },
+    {
+      "tag": "Agitador",
+      "eventually": true,
+      "equals": true
+    },
+    {
+      "tag": "llenas_leche",
+      "eventually": true,
+      "equals": 2
+    },
+    {
+      "tag": "llenas_agua",
+      "eventually": true,
+      "equals": 2
+    },
+    {
+      "tag": "FT101_Caudal",
+      "eventually": true,
+      "min": 1
+    },
+    {
+      "tag": "ultimo_codigo_leido",
+      "eventually": true,
+      "equals": 131
+    },
+    {
+      "tag": "ultimo_codigo_leido",
+      "eventually": true,
+      "equals": 231
+    },
+    {
+      "tag": "etiquetadas_leche",
+      "eventually": true,
+      "equals": 2
+    },
+    {
+      "tag": "etiquetadas_agua",
+      "eventually": true,
+      "equals": 2
+    },
+    {
+      "tag": "estado",
+      "eventually": true,
+      "equals": 5
+    }
+  ]
+}

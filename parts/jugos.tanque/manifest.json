@@ -1,0 +1,338 @@
+{
+  "id": "jugos.tanque",
+  "name": "Tanque",
+  "category": "Proceso",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "faldon",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.45,
+          "height": 0.5
+        },
+        "offset": [
+          0,
+          0.25,
+          0
+        ],
+        "color": [
+          0.1095,
+          0.1329,
+          0.162
+        ],
+        "metalness": 0.5,
+        "roughness": 0.4
+      },
+      {
+        "name": "casco",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.5,
+          "height": 2
+        },
+        "offset": [
+          0,
+          1.5,
+          0
+        ],
+        "colorParam": "color",
+        "opacity": 0.6,
+        "metalness": 0.6,
+        "roughness": 0.3
+      },
+      {
+        "name": "tapa",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.51,
+          "height": 0.04
+        },
+        "offset": [
+          0,
+          2.52,
+          0
+        ],
+        "color": [
+          0.3231,
+          0.3663,
+          0.4179
+        ],
+        "metalness": 0.6,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "cono",
+        "shape": {
+          "kind": "cone",
+          "radius": 0.5,
+          "height": 0.45
+        },
+        "offset": [
+          0,
+          0.275,
+          0
+        ],
+        "rotation": [
+          3.141592653589793,
+          0,
+          0
+        ],
+        "colorParam": "color",
+        "showParam": "tolva",
+        "collision": "none"
+      },
+      {
+        "name": "visor",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.05,
+            1.8,
+            0.05
+          ]
+        },
+        "offset": [
+          0,
+          1.5,
+          0.54
+        ],
+        "color": [
+          0.521,
+          0.7682,
+          1
+        ],
+        "opacity": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "visorBase",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0,
+          0.6,
+          0.54
+        ]
+      },
+      {
+        "name": "flotador",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.09,
+            0.05,
+            0.07
+          ]
+        },
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "parent": "visorBase",
+        "colorParam": "liquido",
+        "collision": "none"
+      },
+      {
+        "name": "valvula",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "offset": [
+          0,
+          0.3,
+          0.58
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "emissive": [
+              0.016,
+              1,
+              0.0578
+            ],
+            "offColor": [
+              0.1946,
+              0.0137,
+              0.0137
+            ]
+          }
+        ]
+      },
+      {
+        "name": "motor",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.25,
+            0.3,
+            0.25
+          ]
+        },
+        "offset": [
+          0,
+          2.7,
+          0
+        ],
+        "color": [
+          0.0176,
+          0.0802,
+          0.1946
+        ],
+        "showParam": "agitador",
+        "collision": "none"
+      },
+      {
+        "name": "eje",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0,
+          1.5,
+          0
+        ],
+        "showParam": "agitador"
+      },
+      {
+        "name": "barra",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.025,
+          "height": 2
+        },
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "parent": "eje",
+        "color": [
+          0.5271,
+          0.5647,
+          0.6038
+        ],
+        "metalness": 0.8,
+        "collision": "none",
+        "showParam": "agitador"
+      },
+      {
+        "name": "aspa",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.7,
+            0.06,
+            0.08
+          ]
+        },
+        "offset": [
+          0,
+          -0.7,
+          0
+        ],
+        "parent": "eje",
+        "color": [
+          0.5271,
+          0.5647,
+          0.6038
+        ],
+        "metalness": 0.8,
+        "collision": "none",
+        "showParam": "agitador"
+      },
+      {
+        "name": "aspa2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.06,
+            0.7
+          ]
+        },
+        "offset": [
+          0,
+          -0.7,
+          0
+        ],
+        "parent": "eje",
+        "color": [
+          0.5271,
+          0.5647,
+          0.6038
+        ],
+        "metalness": 0.8,
+        "collision": "none",
+        "showParam": "agitador"
+      },
+      {
+        "name": "rotulo",
+        "shape": {
+          "kind": "label",
+          "textFrom": "cap",
+          "size": [
+            1.4,
+            0.32
+          ],
+          "color": [
+            0.05,
+            0.05,
+            0.05
+          ]
+        },
+        "offset": [
+          0,
+          3.05,
+          0
+        ],
+        "collision": "none"
+      }
+    ],
+    "joints": [
+      {
+        "name": "nivel",
+        "link": "flotador",
+        "type": "prismatic",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "min": 0,
+        "max": 1.8
+      },
+      {
+        "name": "giro",
+        "link": "eje",
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "min": -1000000,
+        "max": 1000000
+      }
+    ],
+    "bounds": {
+      "length": 1.2,
+      "width": 1.2,
+      "top": 3.2
+    }
+  },
+  "materials": [],
+  "sdk": {
+    "level": 12,
+    "of": "v2:4645:suvbra5yol"
+  }
+}

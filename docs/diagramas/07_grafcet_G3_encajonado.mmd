@@ -1,0 +1,17 @@
+flowchart TB
+  classDef ini fill:#ffffff,stroke:#000000,stroke-width:5px,color:#000000
+  classDef et fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+  classDef tr fill:#1b1b1b,stroke:#1b1b1b,color:#ffffff
+  classDef nota fill:#fff8dc,stroke:#8a6d00,color:#000000,stroke-dasharray:4 3
+
+  E0["<b>0 · ESPERA</b><br/>S TopeClasif · R EL_Tomar"]:::ini
+  T0a["┃ 3.5 s/botella en el tope · cola con datos · EL_Listo<br/>· tipo = leche · X2 de G4 · botellas_caja_leche ≤ 3"]:::tr
+  T0b["┃ 3.5 s/botella en el tope · cola con datos · EL_Listo<br/>· tipo = agua · X2 de G5 · botellas_caja_agua ≤ 5"]:::tr
+  E1["<b>1 · ENCAJONAR</b><br/>S EL_Tomar<br/>al entrar: EL_Destino := 1 leche o 2 agua<br/>EL_Slot := botellas ya en esa caja"]:::et
+  T1["┃ EL_Hecho"]:::tr
+  E0 --- T0a --- E1
+  E0 --- T0b --- E1
+  E1 --- T1 --> E0
+
+  N1["al salir de 1: R EL_Tomar · botellas_caja_leche o _agua + 1<br/>cola_out + 1 · pend_dv − 1"]:::nota
+  N2["botella en el tope = pend_dv ≥ 1<br/>pend_dv + 1 en cada flanco de bajada de SensorClasif"]:::nota

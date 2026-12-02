@@ -1,0 +1,60 @@
+{
+  "id": "jugos.tubo-v",
+  "name": "Tubo vertical",
+  "category": "Proceso",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "tubo",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.045,
+          "height": 2,
+          "sizeParams": [
+            {
+              "axis": 1,
+              "param": "alto"
+            }
+          ]
+        },
+        "offset": [
+          0,
+          1,
+          0
+        ],
+        "offsetParams": [
+          {
+            "axis": 1,
+            "param": "alto",
+            "scale": 0.5
+          }
+        ],
+        "color": [
+          0.52,
+          0.56,
+          0.6
+        ],
+        "metalness": 0.85,
+        "roughness": 0.25,
+        "collision": "none"
+      }
+    ],
+    "joints": [],
+    "bounds": {
+      "length": 0.1,
+      "width": 0.1,
+      "top": 2,
+      "params": [
+        {
+          "field": "top",
+          "param": "alto"
+        }
+      ]
+    }
+  },
+  "sdk": {
+    "level": 12,
+    "of": "v2:715:1kzaohg6nex"
+  }
+}

@@ -1,0 +1,15 @@
+flowchart TB
+  classDef ini fill:#ffffff,stroke:#000000,stroke-width:5px,color:#000000
+  classDef et fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+  classDef tr fill:#1b1b1b,stroke:#1b1b1b,color:#ffffff
+  classDef nota fill:#fff8dc,stroke:#8a6d00,color:#000000,stroke-dasharray:4 3
+
+  E0["<b>0 · ESPERA</b><br/>CC_Marcha := linea · R Envolver"]:::ini
+  T0["┃ CajaEnEnvolvedora"]:::tr
+  E1["<b>1 · ENVOLVER</b><br/>R CC_Marcha · S Envolver"]:::et
+  T1["┃ Envuelto"]:::tr
+  E2["<b>2 · SALE HACIA RECOGIDA</b><br/>R Envolver · CC_Marcha := linea"]:::et
+  T2["┃ /CajaEnEnvolvedora"]:::tr
+  E0 --- T0 --- E1 --- T1 --- E2 --- T2 --> E0
+
+  N1["Conteo por color, fuera de las etapas:<br/>0.5 s/ColorCaja = 0 → S color_armado<br/>color_armado · ColorCaja = 1 · cajas_leche_completadas ≤ lib_leche − 1 → cajas_leche_completadas + 1<br/>color_armado · ColorCaja = 2 · cajas_agua_completadas ≤ lib_agua − 1 → cajas_agua_completadas + 1<br/>después: R color_armado"]:::nota

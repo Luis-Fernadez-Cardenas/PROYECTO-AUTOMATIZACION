@@ -1,0 +1,156 @@
+{
+  "name": "regla estricta: 5 de leche despachan una caja de 4 y la quinta espera en una caja nueva sin liberarse",
+  "duration": 210,
+  "inputs": [
+    {
+      "at": 0,
+      "tag": "lote_jugos_leche",
+      "value": 5
+    },
+    {
+      "at": 0,
+      "tag": "lote_jugos_agua",
+      "value": 0
+    },
+    {
+      "at": 0.5,
+      "tag": "BotonInicio",
+      "value": true
+    },
+    {
+      "at": 1,
+      "tag": "BotonInicio",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "tag": "llenas_leche",
+      "eventually": true,
+      "equals": 5
+    },
+    {
+      "tag": "cajas_leche_completadas",
+      "eventually": true,
+      "equals": 1
+    },
+    {
+      "tag": "cajas_leche_completadas",
+      "always": true,
+      "max": 1
+    },
+    {
+      "tag": "cajas_agua_completadas",
+      "always": true,
+      "equals": 0
+    },
+    {
+      "tag": "CajasLecheDispensadas",
+      "at": 205,
+      "equals": 2
+    },
+    {
+      "tag": "CajasAguaDispensadas",
+      "always": true,
+      "equals": 0
+    },
+    {
+      "tag": "botellas_caja_leche",
+      "at": 205,
+      "equals": 1
+    },
+    {
+      "probe": {
+        "count": {
+          "kind": "tote",
+          "zone": {
+            "min": [
+              14.5,
+              0.3,
+              -1.38
+            ],
+            "max": [
+              14.9,
+              0.8,
+              -0.66
+            ]
+          }
+        }
+      },
+      "at": 205,
+      "equals": 1
+    },
+    {
+      "probe": {
+        "count": {
+          "marked": "etiquetado",
+          "zone": {
+            "min": [
+              14.5,
+              0.4,
+              -1.38
+            ],
+            "max": [
+              14.9,
+              0.45,
+              -0.66
+            ]
+          }
+        }
+      },
+      "at": 205,
+      "equals": 1
+    },
+    {
+      "probe": {
+        "passed": {
+          "kind": "tote",
+          "zone": {
+            "min": [
+              12.7,
+              0.4,
+              -6.8
+            ],
+            "max": [
+              14.1,
+              1.7,
+              -5.4
+            ]
+          }
+        }
+      },
+      "at": 205,
+      "equals": 1
+    },
+    {
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              -5,
+              -0.5,
+              -12
+            ],
+            "max": [
+              30,
+              0.2,
+              12
+            ]
+          }
+        }
+      },
+      "always": true,
+      "max": 0
+    },
+    {
+      "tag": "palets_despachados",
+      "at": 205,
+      "equals": 1
+    },
+    {
+      "tag": "cajas_paletizadas",
+      "always": true,
+      "max": 1
+    }
+  ]
+}

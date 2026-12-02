@@ -1,0 +1,20 @@
+flowchart TB
+  classDef ini fill:#ffffff,stroke:#000000,stroke-width:5px,color:#000000
+  classDef et fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+  classDef tr fill:#1b1b1b,stroke:#1b1b1b,color:#ffffff
+  classDef nota fill:#fff8dc,stroke:#8a6d00,color:#000000,stroke-dasharray:4 3
+
+  E0["<b>0 · SIN PALÉ EN CARGA</b><br/>CP_Marcha := linea · R PL_Dispensar"]:::ini
+  T0a["┃ linea · quedan cajas del lote por paletizar · PaletEnCarga"]:::tr
+  T0b["┃ linea · quedan cajas del lote por paletizar · /PaletEnCarga · /PL_Ocupado"]:::tr
+  E1["<b>1 · LLEGA UN PALÉ</b><br/>al entrar: S PL_Dispensar si /PL_EnBahia<br/>R PL_Dispensar cuando PL_Ocupado<br/>CP_Marcha := linea · /PL_Ocupado"]:::et
+  T1["┃ PaletEnCarga"]:::tr
+  E2["<b>2 · EN CARGA</b><br/>R CP_Marcha · el robot deja las cajas, ver G8"]:::et
+  T2["┃ X0 de G8 · cajas_en_palet ≥ 1 · (cajas_en_palet ≥ 2 + lote paletizado)"]:::tr
+  E3["<b>3 · SALE AL MUELLE</b><br/>S CP_Marcha"]:::et
+  T3["┃ 2 s/(/PaletEnCarga)"]:::tr
+  E0 --- T0a --- E2
+  E0 --- T0b --- E1 --- T1 --- E2
+  E2 --- T2 --- E3 --- T3 --> E0
+
+  N1["al salir de 3: palets_despachados + 1 · cajas_en_palet := 0<br/>lote paletizado = paletizadas_lote ≥ esperadas_lote<br/>esperadas_lote = cajas llenas que dará el lote"]:::nota

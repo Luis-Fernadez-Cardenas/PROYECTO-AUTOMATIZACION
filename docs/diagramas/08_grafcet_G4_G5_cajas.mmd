@@ -1,0 +1,35 @@
+flowchart TB
+  classDef ini fill:#ffffff,stroke:#000000,stroke-width:5px,color:#000000
+  classDef et fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+  classDef tr fill:#1b1b1b,stroke:#1b1b1b,color:#ffffff
+  classDef nota fill:#fff8dc,stroke:#8a6d00,color:#000000,stroke-dasharray:4 3
+
+  subgraph G4["G4 · CAJA DE LECHE · st_cl · 4 botellas"]
+    L0["<b>0 · SIN CAJA</b><br/>S TopeCajaLeche · R AlimentarCajaLeche"]:::ini
+    LT0["┃ linea · quedan botellas de leche por encajonar"]:::tr
+    L1["<b>1 · PEDIR CAJA</b><br/>S AlimentarCajaLeche<br/>al entrar: guarda CajasLecheDispensadas"]:::et
+    LT1["┃ CajasLecheDispensadas aumentó"]:::tr
+    L3["<b>3 · VIAJA AL TOPE</b><br/>R AlimentarCajaLeche"]:::et
+    LT3["┃ 1.5 s/CajaLecheEnPosicion"]:::tr
+    L2["<b>2 · RECIBE BOTELLAS</b><br/>la encajonadora la llena, ver G3"]:::et
+    LT2["┃ botellas_caja_leche ≥ 4"]:::tr
+    L4["<b>4 · SALE</b><br/>R TopeCajaLeche"]:::et
+    LT4["┃ 3.5 s/(/CajaLecheEnPosicion)"]:::tr
+    L0 --- LT0 --- L1 --- LT1 --- L3 --- LT3 --- L2 --- LT2 --- L4 --- LT4 --> L0
+  end
+
+  subgraph G5["G5 · CAJA DE AGUA · st_ca · 6 botellas"]
+    A0["<b>0 · SIN CAJA</b><br/>S TopeCajaAgua · R AlimentarCajaAgua"]:::ini
+    AT0["┃ linea · quedan botellas de agua por encajonar"]:::tr
+    A1["<b>1 · PEDIR CAJA</b><br/>S AlimentarCajaAgua<br/>al entrar: guarda CajasAguaDispensadas"]:::et
+    AT1["┃ CajasAguaDispensadas aumentó"]:::tr
+    A3["<b>3 · VIAJA AL TOPE</b><br/>R AlimentarCajaAgua"]:::et
+    AT3["┃ 1.5 s/CajaAguaEnPosicion"]:::tr
+    A2["<b>2 · RECIBE BOTELLAS</b><br/>la encajonadora la llena, ver G3"]:::et
+    AT2["┃ botellas_caja_agua ≥ 6"]:::tr
+    A4["<b>4 · SALE</b><br/>R TopeCajaAgua"]:::et
+    AT4["┃ 3.5 s/(/CajaAguaEnPosicion)"]:::tr
+    A0 --- AT0 --- A1 --- AT1 --- A3 --- AT3 --- A2 --- AT2 --- A4 --- AT4 --> A0
+  end
+
+  N1["al salir de 4: S Tope · botellas de la caja := 0 · lib_leche o lib_agua + 1"]:::nota

@@ -1,0 +1,29 @@
+flowchart LR
+  classDef plc fill:#1f3b63,stroke:#0e2240,stroke-width:2px,color:#ffffff
+  classDef tramo fill:#eef4fb,stroke:#3a6ea5,color:#0b2545
+
+  PLC["<b>PLC · programa Main</b><br/>Ladder IEC 61131-3 · scan 10 ms<br/>GRAFCET G0 … G8"]:::plc
+  T0["<b>T0 Mando</b><br/>Pulsador · Panel HMI · Baliza"]:::tramo
+  T1["<b>T1 Dosificación y mezcla</b><br/>7 tanques · mezclador"]:::tramo
+  T2["<b>T2 Embotellado</b><br/>alimentador · llenadora · medidores"]:::tramo
+  T3["<b>T3 Lectura y etiquetado</b><br/>lector · etiquetadora"]:::tramo
+  T4["<b>T4 Encajonado</b><br/>encajonadora · cajas leche y agua"]:::tramo
+  T5["<b>T5 Envoltura</b><br/>colector · color · envolvedora"]:::tramo
+  T6["<b>T6 Paletizado</b><br/>robot · recogida · palés"]:::tramo
+  T7["<b>T7 Despacho</b><br/>línea de palés · muelle"]:::tramo
+
+  T0 -->|"BotonInicio"| PLC
+  PLC -->|"Baliza · estado · contadores"| T0
+  PLC -->|"V_Agua … V_Vitaminas · Agitador<br/>V_Salida · Nivel…"| T1
+  T2 -->|"SensorLlenado · LL_Lleno · LL_Llenando<br/>BotellasDispensadas"| PLC
+  PLC -->|"C101_Marcha · AlimentarBotella · TopeLlenado<br/>LL_Llenar · LL_Tipo · LL_Codigo · FT101 · PT101"| T2
+  T3 -->|"Lector_Lectura · Lector_Codigo<br/>SensorEtiqueta · ET_Hecho · ET_Tipo"| PLC
+  PLC -->|"TopeEtiqueta · ET_Etiquetar"| T3
+  T4 -->|"SensorClasif · EL_Listo · EL_Hecho<br/>CajaLecheEnPosicion · CajaAguaEnPosicion<br/>Cajas…Dispensadas"| PLC
+  PLC -->|"TopeClasif · EL_Tomar · EL_Destino · EL_Slot<br/>CL_Marcha · CA_Marcha · AlimentarCaja… · TopeCaja…"| T4
+  T5 -->|"CajaEnEnvolvedora · Envuelto · ColorCaja"| PLC
+  PLC -->|"CC_Marcha · Envolver<br/>EnvolvedoraHabilitada"| T5
+  T6 -->|"CajaEnRecogida · ColorRecogida · RB_Listo<br/>PL_Ocupado · PL_EnBahia"| PLC
+  PLC -->|"TopeRecogida · RB_Job · RB_Ejecutar<br/>RB_Habilitar · PL_Dispensar"| T6
+  T7 -->|"PaletEnCarga · CajasDespachadas"| PLC
+  PLC -->|"CP_Marcha"| T7

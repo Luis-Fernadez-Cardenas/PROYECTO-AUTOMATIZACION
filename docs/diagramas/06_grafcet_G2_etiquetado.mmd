@@ -1,0 +1,15 @@
+flowchart TB
+  classDef ini fill:#ffffff,stroke:#000000,stroke-width:5px,color:#000000
+  classDef et fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+  classDef tr fill:#1b1b1b,stroke:#1b1b1b,color:#ffffff
+  classDef nota fill:#fff8dc,stroke:#8a6d00,color:#000000,stroke-dasharray:4 3
+
+  E0["<b>0 · ESPERA</b><br/>S TopeEtiqueta · R ET_Etiquetar"]:::ini
+  T0["┃ 0.4 s/SensorEtiqueta"]:::tr
+  E1["<b>1 · ETIQUETAR</b><br/>S ET_Etiquetar<br/>banda azul si es leche, roja si es agua"]:::et
+  T1["┃ ET_Hecho"]:::tr
+  E2["<b>2 · LIBERAR</b><br/>R ET_Etiquetar · R TopeEtiqueta<br/>al entrar: etiquetadas_leche o etiquetadas_agua + 1<br/>cola[cola_in] := ET_Tipo · cola_in + 1 módulo 16"]:::et
+  T2["┃ 0.3 s/(/SensorEtiqueta)"]:::tr
+  E0 --- T0 --- E1 --- T1 --- E2 --- T2 --> E0
+
+  N1["Lectura continua, fuera de las etapas:<br/>Lector_Lectura↑ → ultimo_codigo_leido := Lector_Codigo"]:::nota

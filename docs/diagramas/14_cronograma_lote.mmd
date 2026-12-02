@@ -1,0 +1,33 @@
+gantt
+  title Lote 4 leche + 6 agua · tiempo de simulación
+  dateFormat X
+  axisFormat %M.%S
+  section G0 Proceso
+    Dosifica y mezcla leche        : 1, 7
+    Embotella leche                : 7, 44
+    Dosifica y mezcla agua         : 44, 51
+    Embotella agua                 : 51, 101
+    Fin de lote · baliza ámbar     : 101, 240
+  section G1 Llenadora
+    Llena 4 botellas de leche      : 24, 45
+    Llena 6 botellas de agua       : 68, 101
+  section G2 Etiquetadora
+    Etiqueta 4 de leche            : 41, 60
+    Etiqueta 6 de agua             : 85, 116
+  section G3 Encajonadora
+    Encajona 4 en la caja de leche : 51, 81
+    Encajona 6 en la caja de agua  : 95, 152
+  section G4 G5 Cajas
+    Caja de leche en posición      : 4, 81
+    Caja de leche sale             : 81, 85
+    Caja de agua en posición       : 6, 152
+    Caja de agua sale              : 152, 157
+  section G6 Envoltura
+    Envuelve la caja de leche      : 110, 125
+    Envuelve la caja de agua       : 177, 191
+  section G7 G8 Paletizado
+    Palé baja y llega a carga      : 1, 27
+    Palé en carga                  : 27, 214
+    Robot · caja de leche          : 147, 154
+    Robot · caja de agua           : 207, 214
+    Palé viaja al muelle           : 214, 238

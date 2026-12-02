@@ -1,0 +1,24 @@
+flowchart TB
+  classDef ini fill:#ffffff,stroke:#000000,stroke-width:5px,color:#000000
+  classDef et fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+  classDef tr fill:#1b1b1b,stroke:#1b1b1b,color:#ffffff
+  classDef nota fill:#fff8dc,stroke:#8a6d00,color:#000000,stroke-dasharray:4 3
+
+  subgraph G1A["G1a · ALIMENTADOR DE BOTELLAS"]
+    F0["<b>0 · ESPERA</b>"]:::ini
+    FT0["┃ 6 s/(X3 de G0 · faltan botellas del lote · la botella cabe en la caja en curso)"]:::tr
+    F1["<b>1 · ALIMENTAR</b><br/>S AlimentarBotella<br/>al entrar: guarda BotellasDispensadas"]:::et
+    FT1["┃ BotellasDispensadas aumentó"]:::tr
+    F0 --- FT0 --- F1 --- FT1 --> F0
+    NF["al salir de 1: R AlimentarBotella · dispensadas_lote + 1"]:::nota
+  end
+
+  subgraph G1B["G1 · LLENADORA LL-101 · st_ll"]
+    L0["<b>0 · ESPERA</b><br/>S TopeLlenado · R LL_Llenar"]:::ini
+    LT0["┃ 0.4 s/SensorLlenado · X3 de G0"]:::tr
+    L1["<b>1 · LLENAR</b><br/>S LL_Llenar<br/>al entrar: LL_Tipo := base<br/>LL_Codigo := base × 100 + frutas × 10 + suplementos"]:::et
+    LT1["┃ LL_Lleno"]:::tr
+    L2["<b>2 · LIBERAR</b><br/>R LL_Llenar · R TopeLlenado<br/>al entrar: llenas_lote + 1 · llenas_leche o llenas_agua + 1"]:::et
+    LT2["┃ 0.3 s/(/SensorLlenado)"]:::tr
+    L0 --- LT0 --- L1 --- LT1 --- L2 --- LT2 --> L0
+  end

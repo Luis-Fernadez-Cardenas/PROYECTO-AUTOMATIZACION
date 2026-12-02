@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  participant D as D-601 Dispensador
+  participant L as C-601 Línea de palés
+  participant P as PLC · G7 y G8
+  participant C as C-401 y recogida
+  participant R as R-601 Robot
+  participant M as Muelle
+
+  P->>D: PL_Dispensar (bahía vacía)
+  D-->>P: PL_Ocupado = 1 mientras baja el palé, luego 0
+  P->>L: CP_Marcha = 1
+  L-->>P: PaletEnCarga = 1
+  P->>L: CP_Marcha = 0 · G7 en etapa 2
+  C-->>P: CajaEnRecogida durante 1 s · ColorRecogida = 1 leche
+  P->>R: RB_Job = 1 · RB_Ejecutar ↑
+  R-->>P: RB_Listo = 0 · job en curso
+  Note over R: sobre la caja → toma → sube → gira<br/>→ sobre el hueco 1 → baja → suelta → reposo
+  R-->>P: RB_Listo = 1 · cajas_en_palet = 1
+  C-->>P: CajaEnRecogida durante 1 s · ColorRecogida = 2 agua
+  P->>R: RB_Job = 4 · RB_Ejecutar ↑
+  R-->>P: RB_Listo = 0
+  Note over R: misma secuencia hacia el hueco 2
+  R-->>P: RB_Listo = 1 · cajas_en_palet = 2
+  P->>L: CP_Marcha = 1 · G7 en etapa 3
+  L-->>P: PaletEnCarga = 0 durante 2 s · palets_despachados + 1
+  L->>M: el palé llega a la zona de despacho
+  M-->>P: CajasDespachadas = 2

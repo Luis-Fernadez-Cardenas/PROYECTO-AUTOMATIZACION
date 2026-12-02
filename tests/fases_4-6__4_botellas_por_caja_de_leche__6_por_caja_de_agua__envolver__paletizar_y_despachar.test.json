@@ -1,0 +1,234 @@
+{
+  "name": "fases 4-6: 4 botellas por caja de leche, 6 por caja de agua, envolver, paletizar y despachar",
+  "duration": 300,
+  "inputs": [
+    {
+      "at": 0,
+      "tag": "lote_jugos_leche",
+      "value": 4
+    },
+    {
+      "at": 0,
+      "tag": "lote_jugos_agua",
+      "value": 6
+    },
+    {
+      "at": 0,
+      "tag": "frutas_seleccionadas",
+      "value": 3
+    },
+    {
+      "at": 0,
+      "tag": "suplementos_seleccionados",
+      "value": 1
+    },
+    {
+      "at": 0.5,
+      "tag": "btn_iniciar",
+      "value": true
+    },
+    {
+      "at": 1,
+      "tag": "btn_iniciar",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "probe": {
+        "count": {
+          "marked": "etiquetado",
+          "zone": {
+            "min": [
+              14.5,
+              0.4,
+              -1.14
+            ],
+            "max": [
+              14.9,
+              0.45,
+              -0.66
+            ]
+          }
+        }
+      },
+      "eventually": true,
+      "equals": 4
+    },
+    {
+      "probe": {
+        "count": {
+          "marked": "etiquetado",
+          "zone": {
+            "min": [
+              14.5,
+              0.3,
+              -1.14
+            ],
+            "max": [
+              14.9,
+              0.8,
+              -0.66
+            ]
+          }
+        }
+      },
+      "always": true,
+      "max": 4
+    },
+    {
+      "probe": {
+        "count": {
+          "marked": "etiquetado",
+          "zone": {
+            "min": [
+              15.95,
+              0.4,
+              -0.4
+            ],
+            "max": [
+              16.55,
+              0.45,
+              0.4
+            ]
+          }
+        }
+      },
+      "eventually": true,
+      "equals": 6
+    },
+    {
+      "probe": {
+        "count": {
+          "marked": "etiquetado",
+          "zone": {
+            "min": [
+              15.95,
+              0.3,
+              -0.4
+            ],
+            "max": [
+              16.55,
+              0.8,
+              0.4
+            ]
+          }
+        }
+      },
+      "always": true,
+      "max": 6
+    },
+    {
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              -5,
+              -0.5,
+              -12
+            ],
+            "max": [
+              30,
+              0.2,
+              12
+            ]
+          }
+        }
+      },
+      "always": true,
+      "max": 0
+    },
+    {
+      "tag": "Envuelto",
+      "eventually": true,
+      "equals": true
+    },
+    {
+      "probe": {
+        "passed": {
+          "kind": "tote",
+          "zone": {
+            "min": [
+              12.7,
+              0.4,
+              -6.8
+            ],
+            "max": [
+              14.1,
+              1.7,
+              -5.4
+            ]
+          }
+        }
+      },
+      "eventually": true,
+      "min": 2
+    },
+    {
+      "tag": "cajas_leche_completadas",
+      "eventually": true,
+      "equals": 1
+    },
+    {
+      "tag": "cajas_agua_completadas",
+      "eventually": true,
+      "equals": 1
+    },
+    {
+      "tag": "cajas_leche_completadas",
+      "always": true,
+      "max": 1
+    },
+    {
+      "tag": "cajas_agua_completadas",
+      "always": true,
+      "max": 1
+    },
+    {
+      "tag": "CajasDespachadas",
+      "eventually": true,
+      "equals": 2
+    },
+    {
+      "tag": "CajasDespachadas",
+      "always": true,
+      "max": 2
+    },
+    {
+      "probe": {
+        "count": {
+          "kind": "tote",
+          "zone": {
+            "min": [
+              14.5,
+              0.66,
+              -6.6
+            ],
+            "max": [
+              19,
+              0.71,
+              -5.6
+            ]
+          }
+        }
+      },
+      "eventually": true,
+      "equals": 2
+    },
+    {
+      "tag": "cajas_paletizadas",
+      "eventually": true,
+      "equals": 2
+    },
+    {
+      "tag": "palets_despachados",
+      "eventually": true,
+      "equals": 1
+    },
+    {
+      "tag": "palets_despachados",
+      "always": true,
+      "max": 1
+    }
+  ]
+}

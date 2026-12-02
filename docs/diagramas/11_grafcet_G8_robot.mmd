@@ -1,0 +1,16 @@
+flowchart TB
+  classDef ini fill:#ffffff,stroke:#000000,stroke-width:5px,color:#000000
+  classDef et fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+  classDef tr fill:#1b1b1b,stroke:#1b1b1b,color:#ffffff
+  classDef nota fill:#fff8dc,stroke:#8a6d00,color:#000000,stroke-dasharray:4 3
+
+  E0["<b>0 · ESPERA</b><br/>R RB_Ejecutar"]:::ini
+  T0["┃ 1 s/CajaEnRecogida · ColorRecogida = 1 o 2 · X2 de G7 · RB_Listo · cajas_en_palet ≤ 1"]:::tr
+  E1["<b>1 · ORDEN AL ROBOT</b><br/>S RB_Ejecutar<br/>al entrar: RB_Job := (ColorRecogida − 1) × 2 + cajas_en_palet + 1"]:::et
+  T1["┃ /RB_Listo"]:::tr
+  E2["<b>2 · ROBOT TRABAJANDO</b><br/>R RB_Ejecutar<br/>el job del robot: sobre la caja → toma con ventosa → sube<br/>→ sobre el hueco → baja → suelta → reposo"]:::et
+  T2["┃ RB_Listo"]:::tr
+  E0 --- T0 --- E1 --- T1 --- E2 --- T2 --> E0
+
+  N1["al salir de 2: cajas_en_palet + 1 · cajas_paletizadas + 1 · paletizadas_lote + 1"]:::nota
+  N2["Jobs del robot · 1 leche al hueco 1 · 2 leche al hueco 2 · 3 agua al hueco 1 · 4 agua al hueco 2"]:::nota

@@ -1,0 +1,1999 @@
+{
+  "version": 4,
+  "parts": [
+    {
+      "id": "bld_1",
+      "name": "Building",
+      "locked": true,
+      "type": "building",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "lengthSections": 5,
+        "widthSections": 4,
+        "heightSections": 1,
+        "columnSpacing": 0,
+        "rules": [
+          {
+            "wall": "B",
+            "run": 1,
+            "gap": 1,
+            "count": 2,
+            "start": 1,
+            "doorCount": 1,
+            "trailer": true
+          },
+          {
+            "wall": "B",
+            "run": 1,
+            "gap": 1,
+            "count": 2,
+            "start": 24,
+            "doorCount": 1,
+            "trailer": true
+          },
+          {
+            "wall": "A",
+            "run": 1,
+            "gap": 2,
+            "count": 2,
+            "start": 32,
+            "doorCount": 1,
+            "trailer": true
+          },
+          {
+            "wall": "A",
+            "run": 1,
+            "gap": 2,
+            "count": 2,
+            "start": 28,
+            "doorCount": 1,
+            "trailer": true
+          },
+          {
+            "wall": "dock_door",
+            "run": 1,
+            "gap": 1,
+            "count": 1,
+            "start": 2,
+            "doorCount": 2,
+            "trailer": true
+          }
+        ],
+        "floorVisible": true,
+        "wallsVisible": true,
+        "roofVisible": true,
+        "brightness": 1,
+        "backgroundColor": "#9fb1c4"
+      }
+    },
+    {
+      "id": "pt_1",
+      "name": "C-101 Cinta de botellas",
+      "type": "part",
+      "packageId": "oip.belt-conveyor",
+      "position": [
+        6,
+        0.9,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "shapePreset": "custom",
+        "segments": [
+          [
+            10,
+            0
+          ]
+        ],
+        "width": 0.3,
+        "height": 0.17,
+        "standHeight": 0.9,
+        "fpmUnits": false,
+        "speedFpm": 394,
+        "speed": 0.25,
+        "accelTime": 0.5,
+        "decelTime": 0.5,
+        "friction": 0.59,
+        "beltColor": "#9fb3c8",
+        "beltTexture": "standard",
+        "frameRails": true,
+        "leftGuard": true,
+        "rightGuard": false,
+        "guardOpenings": [
+          [
+            8.5,
+            8.88,
+            -1
+          ]
+        ],
+        "guardHoles": [],
+        "guardMitres": [],
+        "railCuts": [],
+        "guardExtents": [],
+        "legs": true,
+        "legRests": [],
+        "tailLeg": true,
+        "tailLegOffset": 0.15,
+        "tailLegClearance": 1,
+        "headLeg": false,
+        "headLegOffset": 0.15,
+        "headLegClearance": 1,
+        "middleLegs": true,
+        "legSpacing": 3.05,
+        "exclusionStart": 8.9,
+        "exclusionEnd": 10.2,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "C101_Marcha",
+        "runningTag": "",
+        "speedAt30": 2,
+        "speedAt30Fpm": 394,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pt_2",
+      "name": "Alimentador de botellas vacias",
+      "type": "part",
+      "packageId": "oip.box-spawner",
+      "position": [
+        6.35,
+        1.4,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "boxesPerMinute": 45,
+        "fixedRate": true,
+        "product": "jugos.botella",
+        "productSettings": "",
+        "boxColor": "#ffffff",
+        "boxColors": "",
+        "mixAttribute": "",
+        "mixValues": "",
+        "randomColors": false,
+        "length": 0.6,
+        "width": 0.4,
+        "height": 0.4,
+        "randomSize": false,
+        "mass": 10,
+        "disable": false,
+        "release": "enable",
+        "keepSpacing": false,
+        "conveyorId": "",
+        "runTag": "AlimentarBotella",
+        "countTag": "BotellasDispensadas"
+      }
+    },
+    {
+      "id": "pt_3",
+      "name": "Tope llenado",
+      "type": "part",
+      "packageId": "oip.blade-stop",
+      "position": [
+        9,
+        0.9,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "width": 0.3,
+        "active": false,
+        "raiseHeight": 0.04,
+        "airPressureHeight": 0.07,
+        "tag": "TopeLlenado"
+      }
+    },
+    {
+      "id": "pt_4",
+      "name": "Sensor presencia llenado",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        8.93,
+        0.88,
+        -0.207
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.33999999999999997,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "SensorLlenado"
+      }
+    },
+    {
+      "id": "pt_5",
+      "name": "LL-101 Llenadora",
+      "type": "part",
+      "packageId": "jugos.llenadora",
+      "position": [
+        8.93,
+        0.9,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "fillTime": 2.5,
+        "bottleHeight": 0.2,
+        "botella": "jugos.botella",
+        "fillTag": "LL_Llenar",
+        "tipoTag": "LL_Tipo",
+        "codigoTag": "LL_Codigo",
+        "busyTag": "LL_Llenando",
+        "doneTag": "LL_Lleno"
+      }
+    },
+    {
+      "id": "pt_6",
+      "name": "Lector de producto",
+      "type": "part",
+      "packageId": "oip.barcode-scanner",
+      "position": [
+        11,
+        0,
+        0
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "width": 0.6,
+        "surfaceHeight": 0.9,
+        "clearance": 0.35,
+        "readDepth": 0.3,
+        "codeMark": "codigo",
+        "showBeam": true,
+        "beamColor": "#f2bd0f",
+        "readTag": "Lector_Lectura",
+        "countTag": "",
+        "codeTag": "Lector_Codigo"
+      }
+    },
+    {
+      "id": "pt_7",
+      "name": "Tope etiquetado",
+      "type": "part",
+      "packageId": "oip.blade-stop",
+      "position": [
+        12.6,
+        0.9,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "width": 0.3,
+        "active": false,
+        "raiseHeight": 0.04,
+        "airPressureHeight": 0.07,
+        "tag": "TopeEtiqueta"
+      }
+    },
+    {
+      "id": "pt_8",
+      "name": "Sensor presencia etiquetado",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        12.530000000000001,
+        0.88,
+        -0.207
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.33999999999999997,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "SensorEtiqueta"
+      }
+    },
+    {
+      "id": "pt_9",
+      "name": "ET-101 Etiquetadora",
+      "type": "part",
+      "packageId": "jugos.etiquetadora",
+      "position": [
+        12.53,
+        0.9,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "stroke": 0.28,
+        "bottleHeight": 0.2,
+        "botellaLeche": "jugos.botella-etq-leche",
+        "botellaAgua": "jugos.botella-etq-agua",
+        "labelTag": "ET_Etiquetar",
+        "tipoTag": "ET_Tipo",
+        "doneTag": "ET_Hecho"
+      }
+    },
+    {
+      "id": "pt_11",
+      "name": "Sensor entrada clasificacion",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        14,
+        0.88,
+        -0.207
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.33999999999999997,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "SensorClasif"
+      }
+    },
+    {
+      "id": "pt_12",
+      "name": "Tope clasificacion",
+      "type": "part",
+      "packageId": "oip.blade-stop",
+      "position": [
+        14.75,
+        0.9,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "width": 0.3,
+        "active": false,
+        "raiseHeight": 0.04,
+        "airPressureHeight": 0.07,
+        "tag": "TopeClasif"
+      }
+    },
+    {
+      "id": "pt_13",
+      "name": "C-201 Cajas leche",
+      "type": "part",
+      "packageId": "oip.belt-conveyor",
+      "position": [
+        14.69,
+        0.3,
+        -0.2
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "shapePreset": "custom",
+        "segments": [
+          [
+            1.85,
+            0
+          ]
+        ],
+        "width": 0.45,
+        "height": 0.17,
+        "standHeight": 0.3,
+        "fpmUnits": false,
+        "speedFpm": 394,
+        "speed": 0.2,
+        "accelTime": 0.5,
+        "decelTime": 0.5,
+        "friction": 0.59,
+        "beltColor": "#ffffff",
+        "beltTexture": "standard",
+        "frameRails": true,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardOpenings": [],
+        "guardHoles": [],
+        "guardMitres": [],
+        "railCuts": [],
+        "guardExtents": [],
+        "legs": true,
+        "legRests": [],
+        "tailLeg": true,
+        "tailLegOffset": 0.15,
+        "tailLegClearance": 1,
+        "headLeg": true,
+        "headLegOffset": 0.15,
+        "headLegClearance": 1,
+        "middleLegs": true,
+        "legSpacing": 3.05,
+        "exclusionStart": 0,
+        "exclusionEnd": 0,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "CL_Marcha",
+        "runningTag": "",
+        "speedAt30": 2,
+        "speedAt30Fpm": 394,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pt_14",
+      "name": "Dispensador cajas leche",
+      "type": "part",
+      "packageId": "oip.box-spawner",
+      "position": [
+        14.69,
+        1.4,
+        -0.42
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "boxesPerMinute": 45,
+        "fixedRate": true,
+        "product": "oip.tote",
+        "productSettings": "{\"size\": \"400x300x320\", \"color\": \"#efe3c8\"}",
+        "boxColor": "#ffffff",
+        "boxColors": "",
+        "mixAttribute": "",
+        "mixValues": "",
+        "randomColors": false,
+        "length": 0.6,
+        "width": 0.4,
+        "height": 0.4,
+        "randomSize": false,
+        "mass": 10,
+        "disable": false,
+        "release": "enable",
+        "keepSpacing": false,
+        "conveyorId": "",
+        "runTag": "AlimentarCajaLeche",
+        "countTag": "CajasLecheDispensadas"
+      }
+    },
+    {
+      "id": "pt_15",
+      "name": "Tope caja leche",
+      "type": "part",
+      "packageId": "oip.blade-stop",
+      "position": [
+        14.69,
+        0.3,
+        -1.115
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "width": 0.45,
+        "active": false,
+        "raiseHeight": 0.04,
+        "airPressureHeight": 0.07,
+        "tag": "TopeCajaLeche"
+      }
+    },
+    {
+      "id": "pt_16",
+      "name": "Sensor caja leche",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        14.972,
+        0.28,
+        -0.9
+      ],
+      "rotationY": -1.5707963267948968,
+      "params": {
+        "maxRange": 0.49,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "CajaLecheEnPosicion"
+      }
+    },
+    {
+      "id": "pt_18",
+      "name": "C-301 Cajas agua",
+      "type": "part",
+      "packageId": "oip.belt-conveyor",
+      "position": [
+        16.25,
+        0.3,
+        1.2
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "shapePreset": "custom",
+        "segments": [
+          [
+            3.25,
+            0
+          ]
+        ],
+        "width": 0.5,
+        "height": 0.17,
+        "standHeight": 0.3,
+        "fpmUnits": false,
+        "speedFpm": 394,
+        "speed": 0.2,
+        "accelTime": 0.5,
+        "decelTime": 0.5,
+        "friction": 0.59,
+        "beltColor": "#ffffff",
+        "beltTexture": "standard",
+        "frameRails": true,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardOpenings": [],
+        "guardHoles": [],
+        "guardMitres": [],
+        "railCuts": [],
+        "guardExtents": [],
+        "legs": true,
+        "legRests": [],
+        "tailLeg": true,
+        "tailLegOffset": 0.15,
+        "tailLegClearance": 1,
+        "headLeg": true,
+        "headLegOffset": 0.15,
+        "headLegClearance": 1,
+        "middleLegs": true,
+        "legSpacing": 3.05,
+        "exclusionStart": 0,
+        "exclusionEnd": 0,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "CA_Marcha",
+        "runningTag": "",
+        "speedAt30": 2,
+        "speedAt30Fpm": 394,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pt_19",
+      "name": "Dispensador cajas agua",
+      "type": "part",
+      "packageId": "oip.box-spawner",
+      "position": [
+        16.25,
+        1.15,
+        0.95
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "boxesPerMinute": 45,
+        "fixedRate": true,
+        "product": "oip.tote",
+        "productSettings": "{\"size\": \"600x400x320\", \"color\": \"#5b9bd5\"}",
+        "boxColor": "#ffffff",
+        "boxColors": "",
+        "mixAttribute": "",
+        "mixValues": "",
+        "randomColors": false,
+        "length": 0.6,
+        "width": 0.4,
+        "height": 0.4,
+        "randomSize": false,
+        "mass": 10,
+        "disable": false,
+        "release": "enable",
+        "keepSpacing": false,
+        "conveyorId": "",
+        "runTag": "AlimentarCajaAgua",
+        "countTag": "CajasAguaDispensadas"
+      }
+    },
+    {
+      "id": "pt_20",
+      "name": "Tope caja agua",
+      "type": "part",
+      "packageId": "oip.blade-stop",
+      "position": [
+        16.25,
+        0.3,
+        -0.39
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "width": 0.5,
+        "active": false,
+        "raiseHeight": 0.04,
+        "airPressureHeight": 0.07,
+        "tag": "TopeCajaAgua"
+      }
+    },
+    {
+      "id": "pt_21",
+      "name": "Sensor caja agua",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        16.557,
+        0.27999999999999997,
+        7.174700602950907e-18
+      ],
+      "rotationY": -1.5707963267948968,
+      "params": {
+        "maxRange": 0.54,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "CajaAguaEnPosicion"
+      }
+    },
+    {
+      "id": "pt_22",
+      "name": "C-401 Colector de cajas",
+      "type": "part",
+      "packageId": "oip.belt-conveyor",
+      "position": [
+        14.2,
+        0.3,
+        -2.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "shapePreset": "custom",
+        "segments": [
+          [
+            8.8,
+            0
+          ]
+        ],
+        "width": 0.9,
+        "height": 0.17,
+        "standHeight": 0.3,
+        "fpmUnits": false,
+        "speedFpm": 394,
+        "speed": 0.2,
+        "accelTime": 2,
+        "decelTime": 2,
+        "friction": 0.59,
+        "beltColor": "#ffffff",
+        "beltTexture": "standard",
+        "frameRails": true,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardOpenings": [],
+        "guardHoles": [],
+        "guardMitres": [],
+        "railCuts": [],
+        "guardExtents": [],
+        "legs": true,
+        "legRests": [],
+        "tailLeg": true,
+        "tailLegOffset": 0.15,
+        "tailLegClearance": 1,
+        "headLeg": true,
+        "headLegOffset": 0.15,
+        "headLegClearance": 1,
+        "middleLegs": true,
+        "legSpacing": 3.05,
+        "exclusionStart": 0,
+        "exclusionEnd": 0,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "CC_Marcha",
+        "runningTag": "",
+        "speedAt30": 2,
+        "speedAt30Fpm": 394,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pt_24",
+      "name": "EM-501 Envolvedora",
+      "type": "part",
+      "packageId": "oip.stretch-wrapper",
+      "position": [
+        19,
+        0.3,
+        -2.6
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "rpm": 18,
+        "overlap": 60,
+        "liftSpeed": 0.15,
+        "baseTurns": 1.5,
+        "topTurns": 1.5,
+        "autoWrap": false,
+        "standHeight": 0.3,
+        "frameColor": "#24507a",
+        "armColor": "#f2bd0f",
+        "showBeam": true,
+        "startTag": "Envolver",
+        "enableTag": "EnvolvedoraHabilitada",
+        "busyTag": "Envolviendo",
+        "doneTag": "Envuelto",
+        "inPositionTag": ""
+      }
+    },
+    {
+      "id": "pt_25",
+      "name": "Sensor tipo de caja",
+      "type": "part",
+      "packageId": "oip.color-sensor",
+      "position": [
+        16.9,
+        0.27999999999999997,
+        -3.107
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.9400000000000001,
+        "showBeam": true,
+        "colors": "#efe3c8,#5b9bd5",
+        "tolerance": 20,
+        "colorTag": "ColorCaja"
+      }
+    },
+    {
+      "id": "pt_26",
+      "name": "Zona de despacho (muelle)",
+      "type": "part",
+      "packageId": "oip.despawner",
+      "position": [
+        13.4,
+        0.4,
+        -6.1
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.4,
+        "width": 1.4,
+        "height": 1.3,
+        "countOnly": "oip.tote",
+        "showReadout": true,
+        "countTag": "CajasDespachadas",
+        "rateTag": "",
+        "cycleTag": "",
+        "blockTag": ""
+      }
+    },
+    {
+      "id": "pt_27",
+      "name": "Sensor fin de linea",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        15.8,
+        0.88,
+        -0.207
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.33999999999999997,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "SensorFinLinea"
+      }
+    },
+    {
+      "id": "pt_28",
+      "name": "Sensor caja en envolvedora",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        19.15,
+        0.27999999999999997,
+        -3.107
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.9400000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "CajaEnEnvolvedora"
+      }
+    },
+    {
+      "id": "pt_29",
+      "name": "T-101 AGUA",
+      "type": "part",
+      "packageId": "jugos.tanque",
+      "position": [
+        -5,
+        0,
+        -3
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "T-101",
+        "contenido": "AGUA",
+        "color": "#c9d1d9",
+        "liquido": "#3d8bfd",
+        "tolva": false,
+        "agitador": false,
+        "levelTag": "NivelAgua",
+        "valveTag": "V_Agua",
+        "agitateTag": ""
+      }
+    },
+    {
+      "id": "pt_30",
+      "name": "Tubo SP_T101",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        -5,
+        0.3,
+        -2.42
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "largo": 0.42
+      }
+    },
+    {
+      "id": "pt_31",
+      "name": "T-102 LECHE",
+      "type": "part",
+      "packageId": "jugos.tanque",
+      "position": [
+        -3.5,
+        0,
+        -3
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "T-102",
+        "contenido": "LECHE",
+        "color": "#c9d1d9",
+        "liquido": "#f3ead6",
+        "tolva": false,
+        "agitador": false,
+        "levelTag": "NivelLeche",
+        "valveTag": "V_Leche",
+        "agitateTag": ""
+      }
+    },
+    {
+      "id": "pt_32",
+      "name": "Tubo SP_T102",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        -3.5,
+        0.3,
+        -2.42
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "largo": 0.42
+      }
+    },
+    {
+      "id": "pt_33",
+      "name": "T-103 FRESA",
+      "type": "part",
+      "packageId": "jugos.tanque",
+      "position": [
+        -2,
+        0,
+        -3
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "T-103",
+        "contenido": "FRESA",
+        "color": "#c9d1d9",
+        "liquido": "#e8344a",
+        "tolva": true,
+        "agitador": false,
+        "levelTag": "NivelFresa",
+        "valveTag": "V_Fresa",
+        "agitateTag": ""
+      }
+    },
+    {
+      "id": "pt_34",
+      "name": "Tubo SP_T103",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        -2,
+        0.3,
+        -2.42
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "largo": 0.42
+      }
+    },
+    {
+      "id": "pt_35",
+      "name": "T-104 MANGO",
+      "type": "part",
+      "packageId": "jugos.tanque",
+      "position": [
+        -0.5,
+        0,
+        -3
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "T-104",
+        "contenido": "MANGO",
+        "color": "#c9d1d9",
+        "liquido": "#ffb020",
+        "tolva": true,
+        "agitador": false,
+        "levelTag": "NivelMango",
+        "valveTag": "V_Mango",
+        "agitateTag": ""
+      }
+    },
+    {
+      "id": "pt_36",
+      "name": "Tubo SP_T104",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        -0.5,
+        0.3,
+        -2.42
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "largo": 0.42
+      }
+    },
+    {
+      "id": "pt_37",
+      "name": "T-105 PINA",
+      "type": "part",
+      "packageId": "jugos.tanque",
+      "position": [
+        1,
+        0,
+        -3
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "T-105",
+        "contenido": "PINA",
+        "color": "#c9d1d9",
+        "liquido": "#f2d94e",
+        "tolva": true,
+        "agitador": false,
+        "levelTag": "NivelPina",
+        "valveTag": "V_Pina",
+        "agitateTag": ""
+      }
+    },
+    {
+      "id": "pt_38",
+      "name": "Tubo SP_T105",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        1,
+        0.3,
+        -2.42
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "largo": 0.42
+      }
+    },
+    {
+      "id": "pt_39",
+      "name": "T-106 PROTEINA",
+      "type": "part",
+      "packageId": "jugos.tanque",
+      "position": [
+        2.5,
+        0,
+        -3
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "T-106",
+        "contenido": "PROTEINA",
+        "color": "#c9d1d9",
+        "liquido": "#b08968",
+        "tolva": true,
+        "agitador": false,
+        "levelTag": "NivelProteina",
+        "valveTag": "V_Proteina",
+        "agitateTag": ""
+      }
+    },
+    {
+      "id": "pt_40",
+      "name": "Tubo SP_T106",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        2.5,
+        0.3,
+        -2.42
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "largo": 0.42
+      }
+    },
+    {
+      "id": "pt_41",
+      "name": "T-107 VITAMINAS",
+      "type": "part",
+      "packageId": "jugos.tanque",
+      "position": [
+        4,
+        0,
+        -3
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "T-107",
+        "contenido": "VITAMINAS",
+        "color": "#c9d1d9",
+        "liquido": "#7bd389",
+        "tolva": true,
+        "agitador": false,
+        "levelTag": "NivelVitaminas",
+        "valveTag": "V_Vitaminas",
+        "agitateTag": ""
+      }
+    },
+    {
+      "id": "pt_42",
+      "name": "Tubo SP_T107",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        4,
+        0.3,
+        -2.42
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "largo": 0.42
+      }
+    },
+    {
+      "id": "pt_43",
+      "name": "Colector de ingredientes",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        -5,
+        0.3,
+        -2
+      ],
+      "rotationY": 0,
+      "params": {
+        "largo": 10.2
+      }
+    },
+    {
+      "id": "pt_44",
+      "name": "Entrada mezclador",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        5.2,
+        0.3,
+        -2
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "largo": 0.7
+      }
+    },
+    {
+      "id": "pt_45",
+      "name": "T-201 Mezclador",
+      "type": "part",
+      "packageId": "jugos.tanque",
+      "position": [
+        5.6,
+        0,
+        -3
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "T-201",
+        "contenido": "MEZCLADOR",
+        "color": "#c9d1d9",
+        "liquido": "#ff8c1a",
+        "tolva": false,
+        "agitador": true,
+        "levelTag": "NivelMezclador",
+        "valveTag": "V_Salida",
+        "agitateTag": "Agitador"
+      }
+    },
+    {
+      "id": "pt_46",
+      "name": "Salida mezclador",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        5.6,
+        0.3,
+        -2.42
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "largo": 0.82
+      }
+    },
+    {
+      "id": "pt_47",
+      "name": "Subida de producto",
+      "type": "part",
+      "packageId": "jugos.tubo-v",
+      "position": [
+        5.6,
+        0.3,
+        -1.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "alto": 1.75
+      }
+    },
+    {
+      "id": "pt_48",
+      "name": "Linea de producto",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        5.6,
+        2.05,
+        -1.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "largo": 3.33
+      }
+    },
+    {
+      "id": "pt_49",
+      "name": "Entrada llenadora",
+      "type": "part",
+      "packageId": "jugos.tubo",
+      "position": [
+        8.93,
+        2.05,
+        -1.6
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "largo": 1.6
+      }
+    },
+    {
+      "id": "pt_50",
+      "name": "FT-101 Caudalimetro",
+      "type": "part",
+      "packageId": "jugos.medidor",
+      "position": [
+        6.9,
+        0,
+        -1.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "FT-101",
+        "unidad": "L/min",
+        "decimales": 1,
+        "valueTag": "FT101_Caudal"
+      }
+    },
+    {
+      "id": "pt_51",
+      "name": "PT-101 Presion",
+      "type": "part",
+      "packageId": "jugos.medidor",
+      "position": [
+        7.9,
+        0,
+        -1.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "nombre": "PT-101",
+        "unidad": "bar",
+        "decimales": 2,
+        "valueTag": "PT101_Presion"
+      }
+    },
+    {
+      "id": "pt_52",
+      "name": "Panel HMI",
+      "type": "part",
+      "packageId": "jugos.panel-hmi",
+      "position": [
+        3,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "estadoTag": "estado",
+        "frutasTag": "panel_frutas",
+        "suplTag": "panel_suplementos",
+        "loteLecheTag": "panel_lote_leche",
+        "loteAguaTag": "panel_lote_agua",
+        "llenasLecheTag": "llenas_leche",
+        "llenasAguaTag": "llenas_agua",
+        "cajasLecheTag": "cajas_leche_completadas",
+        "cajasAguaTag": "cajas_agua_completadas",
+        "nivelTag": "NivelMezclador",
+        "caudalTag": "FT101_Caudal"
+      }
+    },
+    {
+      "id": "pt_53",
+      "name": "Baliza de estado",
+      "type": "part",
+      "packageId": "oip.stack-light",
+      "position": [
+        3.6,
+        2.05,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "segments": 3,
+        "value": 1,
+        "tag": "Baliza"
+      }
+    },
+    {
+      "id": "pt_54",
+      "name": "Poste pulsador",
+      "type": "part",
+      "packageId": "jugos.tubo-v",
+      "position": [
+        4.15,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "alto": 1.05
+      }
+    },
+    {
+      "id": "pt_55",
+      "name": "Pulsador de inicio",
+      "type": "part",
+      "packageId": "oip.push-button",
+      "position": [
+        4.15,
+        1.05,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "emergencyStop": false,
+        "text": "INICIO",
+        "buttonColor": "#1f9d3a",
+        "momentary": true,
+        "startPressed": false,
+        "startStruck": false,
+        "normallyClosed": false,
+        "lampSource": "press",
+        "tag": "BotonInicio",
+        "lampTag": ""
+      }
+    },
+    {
+      "id": "pt_56",
+      "name": "Mesa de muestras",
+      "type": "part",
+      "packageId": "oip.shape",
+      "position": [
+        2.9996998780742743,
+        -0.005477418612476859,
+        2.2043095566280124
+      ],
+      "rotationY": 0,
+      "params": {
+        "shape": "box",
+        "length": 1.8,
+        "width": 0.7,
+        "height": 0.75,
+        "sides": 20,
+        "color": "#8a6f4e",
+        "solid": true
+      }
+    },
+    {
+      "id": "pt_57",
+      "name": "Muestra caja leche",
+      "type": "part",
+      "packageId": "oip.tote",
+      "position": [
+        2.35,
+        0.912,
+        2.2
+      ],
+      "rotationY": 0,
+      "params": {
+        "size": "400x300x320",
+        "mass": 2,
+        "color": "#efe3c8"
+      }
+    },
+    {
+      "id": "pt_58",
+      "name": "Muestra caja agua",
+      "type": "part",
+      "packageId": "oip.tote",
+      "position": [
+        2.95,
+        0.912,
+        2.2
+      ],
+      "rotationY": 0,
+      "params": {
+        "size": "600x400x320",
+        "mass": 2,
+        "color": "#5b9bd5"
+      }
+    },
+    {
+      "id": "pt_59",
+      "name": "Muestra botella vacia",
+      "type": "part",
+      "packageId": "jugos.botella",
+      "position": [
+        3.45,
+        0.852,
+        2.2
+      ],
+      "rotationY": 0,
+      "params": {
+        "color": "#d6e6ef",
+        "mass": 0.55,
+        "tipo_base": 0,
+        "codigo": 0,
+        "lleno": false,
+        "etiquetado": false
+      }
+    },
+    {
+      "id": "pt_60",
+      "name": "Muestra botella leche",
+      "type": "part",
+      "packageId": "jugos.botella-etq-leche",
+      "position": [
+        3.6,
+        0.852,
+        2.2
+      ],
+      "rotationY": 0,
+      "params": {
+        "color": "#f5e6c4",
+        "mass": 0.55,
+        "tipo_base": 0,
+        "codigo": 0,
+        "lleno": false,
+        "etiquetado": false
+      }
+    },
+    {
+      "id": "pt_61",
+      "name": "Muestra botella agua",
+      "type": "part",
+      "packageId": "jugos.botella-etq-agua",
+      "position": [
+        3.75,
+        0.852,
+        2.2
+      ],
+      "rotationY": 0,
+      "params": {
+        "color": "#ff8c1a",
+        "mass": 0.55,
+        "tipo_base": 0,
+        "codigo": 0,
+        "lleno": false,
+        "etiquetado": false
+      }
+    },
+    {
+      "id": "pt_62",
+      "name": "EL-101 Encajonadora",
+      "type": "part",
+      "packageId": "jugos.encajonadora",
+      "position": [
+        14.69,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "speed": 0.6,
+        "liftSpeed": 0.5,
+        "pickDepth": 0.28,
+        "placeDepth": 0.84,
+        "lecheX": 0,
+        "lecheZ": -0.9,
+        "aguaX": 1.56,
+        "aguaZ": -0.075,
+        "tomarTag": "EL_Tomar",
+        "destinoTag": "EL_Destino",
+        "slotTag": "EL_Slot",
+        "doneTag": "EL_Hecho",
+        "readyTag": "EL_Listo",
+        "faultTag": "EL_Fallo"
+      }
+    },
+    {
+      "id": "pt_63",
+      "name": "Bajada a llenadora",
+      "type": "part",
+      "packageId": "jugos.tubo-v",
+      "position": [
+        8.93,
+        1.55,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "alto": 0.545
+      }
+    },
+    {
+      "id": "pt_64",
+      "name": "Tope recogida",
+      "type": "part",
+      "packageId": "oip.blade-stop",
+      "position": [
+        22.3,
+        0.3,
+        -2.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "width": 0.8,
+        "active": false,
+        "raiseHeight": 0.04,
+        "airPressureHeight": 0.07,
+        "tag": "TopeRecogida"
+      }
+    },
+    {
+      "id": "pt_65",
+      "name": "Sensor caja en recogida",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        22.1,
+        0.28,
+        -3.107
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.94,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "CajaEnRecogida"
+      }
+    },
+    {
+      "id": "pt_66",
+      "name": "C-601 Linea de palets",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        18.25,
+        0.4,
+        -6.1
+      ],
+      "rotationY": 3.141592653589793,
+      "params": {
+        "length": 10.3,
+        "width": 1.3,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.3,
+        "accelTime": 0.5,
+        "decelTime": 0.3,
+        "friction": 0.42,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardOpenings": [],
+        "standHeight": 0.4,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "CP_Marcha",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pt_67",
+      "name": "D-601 Dispensador de palets",
+      "type": "part",
+      "packageId": "oip.pallet-dispenser",
+      "position": [
+        22.6,
+        0.4,
+        -6.1
+      ],
+      "rotationY": 3.141592653589793,
+      "params": {
+        "capacity": 10,
+        "stock": 0,
+        "autoFeed": true,
+        "autoRefill": true,
+        "liftSpeed": 0.15,
+        "forkTime": 0.6,
+        "standHeight": 0.4,
+        "frameColor": "#24507a",
+        "guardColor": "#f2bd0f",
+        "palletSize": "1219x1016",
+        "palletColor": "#ffffff",
+        "mass": 25,
+        "dispenseTag": "PL_Dispensar",
+        "enableTag": "",
+        "busyTag": "PL_Ocupado",
+        "bayTag": "PL_EnBahia",
+        "countTag": "PalletsDispensados",
+        "levelTag": ""
+      }
+    },
+    {
+      "id": "pt_68",
+      "name": "Sensor palet en carga",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        19.79,
+        0.36,
+        -6.81
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.4,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PaletEnCarga"
+      }
+    },
+    {
+      "id": "pt_69",
+      "name": "R-601 Robot paletizador",
+      "type": "part",
+      "packageId": "oip.six-axis-robot",
+      "position": [
+        21.3,
+        0,
+        -4.35
+      ],
+      "rotationY": 0,
+      "params": {
+        "speed": 90,
+        "accel": 360,
+        "scale": 1,
+        "tool": "vacuum",
+        "toolSizeX": 0.6,
+        "toolSizeZ": 0.5,
+        "cupPitchX": 0.1,
+        "cupPitchZ": 0.1,
+        "cupMarginX": 0.05,
+        "cupMarginZ": 0.05,
+        "cupsEnabled": true,
+        "commandTag": "RB_Job",
+        "executeTag": "RB_Ejecutar",
+        "doneTag": "RB_Listo",
+        "enableTag": "RB_Habilitar",
+        "gripperTag": "",
+        "in1Tag": "",
+        "in2Tag": "",
+        "in3Tag": "",
+        "in4Tag": "",
+        "out1Tag": "",
+        "out2Tag": "",
+        "out3Tag": "",
+        "out4Tag": "",
+        "waypoints": [
+          [
+            106.02,
+            -45.59,
+            125.01,
+            0,
+            100.57,
+            106.02
+          ],
+          [
+            114.27,
+            1.92,
+            111.09,
+            0,
+            66.99,
+            114.27
+          ],
+          [
+            114.27,
+            14.46,
+            125.41,
+            0.01,
+            40.12,
+            114.26
+          ],
+          [
+            109.05,
+            9.9,
+            102.13,
+            0,
+            67.97,
+            109.05
+          ],
+          [
+            109.05,
+            21.08,
+            115.7,
+            0.01,
+            43.21,
+            109.04
+          ],
+          [
+            -70.36,
+            -2.87,
+            108.54,
+            -0.01,
+            74.34,
+            -70.35
+          ],
+          [
+            -70.36,
+            4.33,
+            123.42,
+            0,
+            52.25,
+            -70.36
+          ],
+          [
+            -54.77,
+            9.04,
+            95.87,
+            0,
+            75.09,
+            -54.77
+          ],
+          [
+            -54.77,
+            15.35,
+            109.92,
+            0.01,
+            54.73,
+            -54.77
+          ]
+        ],
+        "waypointNames": "Reposo\nSobre caja leche\nToma caja leche\nSobre caja agua\nToma caja agua\nSobre hueco 1\nHueco 1\nSobre hueco 2\nHueco 2",
+        "blendWaypoints": [],
+        "blendDeg": 12,
+        "jobs": [
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            0.4,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            5,
+            1
+          ],
+          [
+            0,
+            1,
+            6,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0.4,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            3,
+            0.4,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            7,
+            1
+          ],
+          [
+            1,
+            1,
+            8,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            0.4,
+            0
+          ],
+          [
+            1,
+            1,
+            7,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            4,
+            0
+          ],
+          [
+            2,
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            3,
+            0.4,
+            0
+          ],
+          [
+            2,
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            1,
+            6,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            3,
+            0.4,
+            0
+          ],
+          [
+            2,
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            3,
+            1
+          ],
+          [
+            3,
+            1,
+            4,
+            0
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            3,
+            0.4,
+            0
+          ],
+          [
+            3,
+            1,
+            3,
+            1
+          ],
+          [
+            3,
+            1,
+            7,
+            1
+          ],
+          [
+            3,
+            1,
+            8,
+            0
+          ],
+          [
+            3,
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0.4,
+            0
+          ],
+          [
+            3,
+            1,
+            7,
+            1
+          ],
+          [
+            3,
+            1,
+            0,
+            0
+          ]
+        ],
+        "jobNames": "Caja de leche al hueco 1\nCaja de leche al hueco 2\nCaja de agua al hueco 1\nCaja de agua al hueco 2",
+        "pose": [
+          [
+            106.02,
+            -45.59,
+            125.01,
+            0,
+            100.57,
+            106.02
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pt_70",
+      "name": "Sensor tipo en recogida",
+      "type": "part",
+      "packageId": "oip.color-sensor",
+      "position": [
+        21.95,
+        0.28,
+        -3.107
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.94,
+        "showBeam": true,
+        "colors": "#efe3c8,#5b9bd5",
+        "tolerance": 20,
+        "colorTag": "ColorRecogida"
+      }
+    }
+  ]
+}

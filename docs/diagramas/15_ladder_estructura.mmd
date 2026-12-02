@@ -1,0 +1,16 @@
+flowchart TB
+  classDef sec fill:#eef4fb,stroke:#3a6ea5,stroke-width:2px,color:#0b2545
+  classDef pat fill:#fff8dc,stroke:#8a6d00,color:#000000
+
+  S1["<b>Base de tiempo</b> · 2 renglones<br/>pulso de 100 ms → tick"]:::sec
+  S2["<b>Panel HMI y receta</b> · 21 renglones<br/>copias al panel · bits de frutas y suplementos"]:::sec
+  S3["<b>G0 · Máquina de estados del proceso</b> · 62 renglones<br/>reposo · preparar · dosificar · mezclar · embotellar · vaciar"]:::sec
+  S4["<b>Fase 2 · Medición, alimentador y llenado (G1)</b> · 44 renglones<br/>FT-101 · PT-101 · baliza · línea"]:::sec
+  S5["<b>Fase 3 · Lectura y etiquetado (G2)</b> · 20 renglones"]:::sec
+  S6["<b>Fase 4 · Encajonado y cajas (G3 · G4 · G5)</b> · 61 renglones"]:::sec
+  S7["<b>Fase 5 · Envoltura y conteo (G6)</b> · 21 renglones"]:::sec
+  S8["<b>Fase 6 · Palés y robot (G7 · G8)</b> · 40 renglones"]:::sec
+  S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8
+
+  P1["<b>Patrón de cada máquina de estados</b><br/>1 · MOVE paso → copia, una vez por scan<br/>2 · EQ copia = n → bit de etapa<br/>3 · comparaciones → bits c_…<br/>4 · bit de etapa · bits c_… → acciones S / R / MOVE<br/>5 · bit de etapa · receptividad → MOVE n+1 → paso"]:::pat
+  S3 -.- P1

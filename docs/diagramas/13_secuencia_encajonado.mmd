@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  participant E as ET-101 Etiquetadora
+  participant P as PLC · G2, G3, G4
+  participant S as Tope de clasificación
+  participant X as EL-101 Encajonadora
+  participant K as Caja de leche en C-201
+
+  E-->>P: ET_Hecho · ET_Tipo = 1
+  Note over P: cola[cola_in] := 1
+  S-->>P: SensorClasif baja · pend_dv + 1
+  Note over P: la botella se asienta 3.5 s en el tope
+  K-->>P: CajaLecheEnPosicion · G4 en etapa 2
+  X-->>P: EL_Listo = 1
+  P->>X: EL_Destino = 1 · EL_Slot = botellas ya en la caja · EL_Tomar = 1
+  Note over X: baja → toma → sube → viaja al hueco<br/>→ baja → suelta → vuelve
+  X-->>P: EL_Hecho = 1
+  P->>X: EL_Tomar = 0
+  Note over P: botellas_caja_leche + 1 · cola_out + 1
+  Note over K: con 4 botellas G4 pasa a la etapa 4: baja el tope y la caja sale a C-401

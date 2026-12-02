@@ -1,0 +1,50 @@
+{
+  "version": 7,
+  "name": "Linea-Jugos",
+  "packages": [
+    "parts/oip.tote",
+    "parts/jugos.botella",
+    "parts/jugos.botella-etq-leche",
+    "parts/jugos.botella-etq-agua",
+    "parts/jugos.tanque",
+    "parts/jugos.medidor",
+    "parts/jugos.llenadora",
+    "parts/jugos.etiquetadora",
+    "parts/jugos.encajonadora",
+    "parts/jugos.panel-hmi",
+    "parts/jugos.tubo",
+    "parts/oip.belt-conveyor",
+    "parts/oip.box-spawner",
+    "parts/oip.box",
+    "parts/oip.blade-stop",
+    "parts/oip.diffuse-sensor",
+    "parts/oip.barcode-scanner",
+    "parts/oip.diverter",
+    "parts/oip.curved-conveyor",
+    "parts/oip.stretch-wrapper",
+    "parts/oip.color-sensor",
+    "parts/oip.despawner",
+    "parts/jugos.tubo-v",
+    "parts/oip.stack-light",
+    "parts/oip.push-button",
+    "parts/oip.shape",
+    "parts/user.push-button",
+    "parts/user.push-button-2",
+    "parts/user.push-button-3",
+    "parts/oip.roller-conveyor",
+    "parts/oip.pallet-dispenser",
+    "parts/oip.pallet",
+    "parts/oip.six-axis-robot"
+  ],
+  "scene": "scene.json",
+  "program": [
+    "plc/Main.ld"
+  ],
+  "stScanMs": 10,
+  "tests": [
+    "tests/fases_1-3__dosifica__mezcla__llena__lee_y_etiqueta_2_2_botellas.test.json",
+    "tests/regla_estricta__5_de_leche_despachan_una_caja_de_4_y_la_quinta_espera_en_una_caja_nueva_sin_liberarse.test.json",
+    "tests/validacion_del_panel__lote_0___0_no_arranca.test.json",
+    "tests/fases_4-6__4_botellas_por_caja_de_leche__6_por_caja_de_agua__envolver__paletizar_y_despachar.test.json"
+  ]
+}

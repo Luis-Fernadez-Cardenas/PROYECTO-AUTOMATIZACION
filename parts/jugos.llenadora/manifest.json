@@ -1,0 +1,231 @@
+{
+  "id": "jugos.llenadora",
+  "name": "Llenadora",
+  "category": "Proceso",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "columnaA",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            1.6,
+            0.08
+          ]
+        },
+        "offset": [
+          0,
+          -0.1,
+          -0.36
+        ],
+        "color": [
+          0.0176,
+          0.0802,
+          0.1946
+        ]
+      },
+      {
+        "name": "columnaB",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            1.6,
+            0.08
+          ]
+        },
+        "offset": [
+          0,
+          -0.1,
+          0.36
+        ],
+        "color": [
+          0.0176,
+          0.0802,
+          0.1946
+        ]
+      },
+      {
+        "name": "viga",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            0.14,
+            0.8
+          ]
+        },
+        "offset": [
+          0,
+          0.65,
+          0
+        ],
+        "color": [
+          0.0176,
+          0.0802,
+          0.1946
+        ],
+        "collision": "none"
+      },
+      {
+        "name": "cabezal",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.2,
+            0.18,
+            0.2
+          ]
+        },
+        "offset": [
+          0,
+          0.5,
+          0
+        ],
+        "color": [
+          0.5271,
+          0.5647,
+          0.6038
+        ],
+        "metalness": 0.7,
+        "collision": "none"
+      },
+      {
+        "name": "piloto",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.06,
+            0.06,
+            0.06
+          ]
+        },
+        "offset": [
+          0.12,
+          0.5,
+          0
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "emissive": [
+              0.0232,
+              0.3968,
+              1
+            ],
+            "offColor": [
+              0.011,
+              0.0232,
+              0.0369
+            ]
+          }
+        ]
+      },
+      {
+        "name": "carro",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0,
+          0.41,
+          0
+        ]
+      },
+      {
+        "name": "boquilla",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.012,
+          "height": 0.12
+        },
+        "offset": [
+          0,
+          -0.06,
+          0
+        ],
+        "parent": "carro",
+        "color": [
+          0.5271,
+          0.5647,
+          0.6038
+        ],
+        "metalness": 0.8,
+        "collision": "none"
+      },
+      {
+        "name": "puesto",
+        "hidden": true,
+        "collision": "none",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.12,
+            0.3,
+            0.3
+          ]
+        },
+        "offset": [
+          0,
+          0.15,
+          0
+        ],
+        "zone": {
+          "size": [
+            0.12,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      {
+        "name": "rotulo",
+        "shape": {
+          "kind": "label",
+          "textFrom": "cap",
+          "size": [
+            1.2,
+            0.22
+          ],
+          "color": [
+            0.02,
+            0.02,
+            0.02
+          ]
+        },
+        "offset": [
+          0,
+          0.95,
+          0
+        ],
+        "collision": "none"
+      }
+    ],
+    "joints": [
+      {
+        "name": "baja",
+        "link": "carro",
+        "type": "prismatic",
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "min": 0,
+        "max": 0.07
+      }
+    ],
+    "bounds": {
+      "length": 0.3,
+      "width": 0.85,
+      "top": 1.1,
+      "bottom": -0.9
+    }
+  },
+  "sdk": {
+    "level": 12,
+    "of": "v2:4716:htcuh7o81c"
+  }
+}

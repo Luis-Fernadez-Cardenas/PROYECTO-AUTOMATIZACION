@@ -1,0 +1,72 @@
+{
+  "id": "jugos.tubo",
+  "name": "Tubo",
+  "category": "Proceso",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "tubo",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.045,
+          "height": 2,
+          "sizeParams": [
+            {
+              "axis": 1,
+              "param": "largo"
+            }
+          ]
+        },
+        "offset": [
+          1,
+          0,
+          0
+        ],
+        "offsetParams": [
+          {
+            "axis": 0,
+            "param": "largo",
+            "scale": 0.5
+          }
+        ],
+        "rotation": [
+          0,
+          0,
+          1.5707963267948966
+        ],
+        "color": [
+          0.5271,
+          0.5647,
+          0.6038
+        ],
+        "metalness": 0.85,
+        "roughness": 0.25,
+        "collision": "none"
+      }
+    ],
+    "joints": [],
+    "bounds": {
+      "length": 2,
+      "width": 0.1,
+      "top": 0.05,
+      "bottom": -0.05,
+      "centerX": 1,
+      "params": [
+        {
+          "field": "length",
+          "param": "largo"
+        },
+        {
+          "field": "centerX",
+          "param": "largo",
+          "scale": 0.5
+        }
+      ]
+    }
+  },
+  "sdk": {
+    "level": 12,
+    "of": "v2:849:1k0woit1m8b"
+  }
+}

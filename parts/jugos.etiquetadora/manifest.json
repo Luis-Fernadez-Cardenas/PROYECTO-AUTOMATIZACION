@@ -1,0 +1,229 @@
+{
+  "id": "jugos.etiquetadora",
+  "name": "Etiquetadora",
+  "category": "Proceso",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "pie",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.1,
+            0.9,
+            0.1
+          ]
+        },
+        "offset": [
+          0,
+          -0.45,
+          -0.55
+        ],
+        "color": [
+          0.1095,
+          0.1329,
+          0.162
+        ]
+      },
+      {
+        "name": "cuerpo",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.4,
+            0.4,
+            0.3
+          ]
+        },
+        "offset": [
+          0,
+          0.15,
+          -0.55
+        ],
+        "color": [
+          0.7835,
+          0.807,
+          0.8308
+        ],
+        "collision": "none"
+      },
+      {
+        "name": "rollo",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.1,
+          "height": 0.06
+        },
+        "offset": [
+          0,
+          0.4,
+          -0.55
+        ],
+        "color": [
+          0.9131,
+          0.9131,
+          0.9131
+        ],
+        "collision": "none"
+      },
+      {
+        "name": "piloto",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.05,
+            0.05,
+            0.05
+          ]
+        },
+        "offset": [
+          0.18,
+          0.3,
+          -0.45
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "emissive": [
+              1,
+              0.6038,
+              0
+            ],
+            "offColor": [
+              0.0423,
+              0.0331,
+              0.0144
+            ]
+          }
+        ]
+      },
+      {
+        "name": "brazo",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0,
+          0.1,
+          -0.38
+        ]
+      },
+      {
+        "name": "pad",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.1,
+            0.1,
+            0.04
+          ]
+        },
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "parent": "brazo",
+        "color": [
+          0.0331,
+          0.0423,
+          0.0513
+        ],
+        "collision": "none"
+      },
+      {
+        "name": "lente",
+        "parent": "brazo",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0,
+          0,
+          0.02
+        ],
+        "beam": {
+          "range": 0.06,
+          "axis": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "name": "puesto",
+        "hidden": true,
+        "collision": "none",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.12,
+            0.3,
+            0.3
+          ]
+        },
+        "offset": [
+          0,
+          0.15,
+          0
+        ],
+        "zone": {
+          "size": [
+            0.12,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      {
+        "name": "rotulo",
+        "shape": {
+          "kind": "label",
+          "textFrom": "cap",
+          "size": [
+            1,
+            0.2
+          ],
+          "color": [
+            0.02,
+            0.02,
+            0.02
+          ]
+        },
+        "offset": [
+          0,
+          0.6,
+          -0.55
+        ],
+        "collision": "none"
+      }
+    ],
+    "joints": [
+      {
+        "name": "aplica",
+        "link": "brazo",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 0.3
+      }
+    ],
+    "bounds": {
+      "length": 0.4,
+      "width": 0.4,
+      "top": 0.7,
+      "bottom": -0.9,
+      "centerZ": -0.55
+    }
+  },
+  "sdk": {
+    "level": 12,
+    "of": "v2:3996:16sf0kpsvkv"
+  }
+}

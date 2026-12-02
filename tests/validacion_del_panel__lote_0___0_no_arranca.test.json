@@ -1,0 +1,83 @@
+{
+  "name": "validacion del panel: lote 0 + 0 no arranca",
+  "duration": 15,
+  "inputs": [
+    {
+      "at": 0,
+      "tag": "lote_jugos_leche",
+      "value": 0
+    },
+    {
+      "at": 0,
+      "tag": "lote_jugos_agua",
+      "value": 0
+    },
+    {
+      "at": 0.5,
+      "tag": "btn_iniciar",
+      "value": true
+    },
+    {
+      "at": 1,
+      "tag": "btn_iniciar",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "tag": "estado",
+      "eventually": true,
+      "equals": 6
+    },
+    {
+      "tag": "Baliza",
+      "eventually": true,
+      "equals": 4
+    },
+    {
+      "tag": "C101_Marcha",
+      "always": true,
+      "equals": false
+    },
+    {
+      "tag": "V_Agua",
+      "always": true,
+      "equals": false
+    },
+    {
+      "tag": "V_Leche",
+      "always": true,
+      "equals": false
+    },
+    {
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5,
+              -0.5,
+              -5
+            ],
+            "max": [
+              30,
+              3,
+              12
+            ]
+          }
+        }
+      },
+      "always": true,
+      "max": 0
+    },
+    {
+      "tag": "palets_despachados",
+      "always": true,
+      "equals": 0
+    },
+    {
+      "tag": "RB_Ejecutar",
+      "always": true,
+      "equals": false
+    }
+  ]
+}

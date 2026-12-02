@@ -1,0 +1,33 @@
+flowchart LR
+  classDef tramo fill:#eef4fb,stroke:#3a6ea5,stroke-width:2px,color:#0b2545
+  classDef ent fill:#fff4e0,stroke:#c77700,color:#3d2600
+  classDef sal fill:#e9f7ef,stroke:#2e8b57,stroke-width:2px,color:#123d26
+  classDef mando fill:#f3e8fd,stroke:#7b3fb3,color:#2b0a4a
+
+  T0["<b>T0 · Mando</b><br/>Pulsador · Panel HMI · Baliza"]:::mando
+  I1(["Ingredientes<br/>agua · leche · fresa · mango<br/>piña · proteína · vitaminas"]):::ent
+  I2(["Botellas vacías"]):::ent
+  I3(["Cajas vacías<br/>leche 400×300 · agua 600×400"]):::ent
+  I4(["Palés vacíos<br/>1219×1016"]):::ent
+
+  T1["<b>T1 · Dosificación y mezcla</b><br/>T-101 … T-107 → T-201"]:::tramo
+  T2["<b>T2 · Embotellado</b><br/>C-101 · LL-101<br/>FT-101 · PT-101"]:::tramo
+  T3["<b>T3 · Lectura y etiquetado</b><br/>Lector · ET-101"]:::tramo
+  T4["<b>T4 · Clasificación y encajonado</b><br/>EL-101 · C-201 · C-301"]:::tramo
+  T5["<b>T5 · Envoltura y conteo</b><br/>C-401 · sensor de color · EM-501"]:::tramo
+  T6["<b>T6 · Paletizado</b><br/>R-601 · D-601"]:::tramo
+  T7["<b>T7 · Transporte y despacho</b><br/>C-601 → muelle"]:::tramo
+  O1(["Palé despachado<br/>1 caja de leche + 1 caja de agua<br/>envueltas"]):::sal
+
+  I1 --> T1
+  T1 -->|"jugo por tubería"| T2
+  I2 --> T2
+  T2 -->|"botella llena<br/>color del jugo"| T3
+  T3 -->|"botella etiquetada<br/>banda azul o roja"| T4
+  I3 --> T4
+  T4 -->|"caja llena<br/>4 o 6 botellas"| T5
+  T5 -->|"caja envuelta"| T6
+  I4 --> T6
+  T6 -->|"palé cargado"| T7
+  T7 --> O1
+  T0 -.->|"arranque · receta"| T1

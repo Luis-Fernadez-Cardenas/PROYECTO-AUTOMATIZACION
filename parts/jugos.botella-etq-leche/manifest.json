@@ -1,0 +1,89 @@
+{
+  "id": "jugos.botella-etq-leche",
+  "name": "Botella etiquetada leche",
+  "category": "Products",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "cuerpo",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.09,
+            0.2,
+            0.09
+          ]
+        },
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "colorParam": "color",
+        "roughness": 0.15
+      },
+      {
+        "name": "cuello",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.018,
+          "height": 0.04
+        },
+        "offset": [
+          0,
+          0.12,
+          0
+        ],
+        "collision": "none",
+        "colorParam": "color"
+      },
+      {
+        "name": "tapa",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.021,
+          "height": 0.02
+        },
+        "offset": [
+          0,
+          0.15,
+          0
+        ],
+        "collision": "none",
+        "color": [
+          0.0273,
+          0.2582,
+          0.0953
+        ]
+      },
+      {
+        "name": "etiqueta",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.094,
+            0.09,
+            0.094
+          ]
+        },
+        "offset": [
+          0,
+          -0.01,
+          0
+        ],
+        "collision": "none",
+        "color": [
+          0.0075,
+          0.1301,
+          0.5271
+        ],
+        "roughness": 0.6
+      }
+    ],
+    "joints": []
+  },
+  "cargo": {
+    "friction": 0.6
+  }
+}

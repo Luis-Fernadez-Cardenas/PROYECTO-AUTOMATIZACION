@@ -1,0 +1,28 @@
+flowchart TB
+  classDef g0 fill:#1f3b63,stroke:#0e2240,stroke-width:2px,color:#ffffff
+  classDef g fill:#eef4fb,stroke:#3a6ea5,stroke-width:2px,color:#0b2545
+
+  G0["<b>G0 · Proceso principal</b><br/>reposo → preparar → dosificar → mezclar<br/>→ embotellar → vaciar → fin"]:::g0
+  G1["<b>G1 · Alimentador y llenadora</b><br/>una botella por ciclo"]:::g
+  G2["<b>G2 · Lectura y etiquetado</b><br/>una botella por ciclo"]:::g
+  G3["<b>G3 · Encajonadora</b><br/>una botella por ciclo"]:::g
+  G4["<b>G4 · Caja de leche</b><br/>una caja de 4 por ciclo"]:::g
+  G5["<b>G5 · Caja de agua</b><br/>una caja de 6 por ciclo"]:::g
+  G6["<b>G6 · Envoltura y conteo</b><br/>una caja por ciclo"]:::g
+  G7["<b>G7 · Línea de palés</b><br/>un palé por ciclo"]:::g
+  G8["<b>G8 · Robot paletizador</b><br/>una caja por ciclo"]:::g
+
+  G0 -->|"X3 · embotellar habilita el llenado"| G1
+  G1 -->|"llenas_lote · fin de embotellado"| G0
+  G1 -->|"botella llena por la cinta"| G2
+  G2 -->|"cola de tipos 1 leche / 2 agua"| G3
+  G3 -->|"botellas_caja_leche"| G4
+  G4 -->|"X2 · caja de leche lista para recibir"| G3
+  G3 -->|"botellas_caja_agua"| G5
+  G5 -->|"X2 · caja de agua lista para recibir"| G3
+  G4 -->|"caja llena por C-401 · lib_leche"| G6
+  G5 -->|"caja llena por C-401 · lib_agua"| G6
+  G6 -->|"caja envuelta en recogida"| G8
+  G7 -->|"X2 · palé en carga"| G8
+  G8 -->|"X0 · cajas_en_palet"| G7
+  G0 -.->|"linea = estado distinto de 0 y 6<br/>habilita cintas y máquinas"| G7
